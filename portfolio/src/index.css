@@ -2,154 +2,45 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --page-gray: #8A8A8A;
-  --paper: #FBFBF8;
-  --ink: #151515;
-  --sticker-yellow: #F2C23E;
-  --sticker-mint: #A8DEC0;
-  --sticker-green: #1FA971;
-  --sticker-pink: #F0457E;
-  --sticker-blue: #2B4FD8;
-  --sticker-orange: #F0602A;
-  --dark-card: #1C1815;
-}
-
 @layer base {
   html {
     scroll-behavior: smooth;
-    color: #151515;
+    background-color: theme('colors.bg');
+    color: theme('colors.ink');
     overflow-x: clip;
   }
 
   body {
-    overflow-x: clip;
     min-height: 100dvh;
-    background-color: #FBFBF8;
-    background-image: repeating-linear-gradient(
-      to bottom,
-      transparent,
-      transparent 27px,
-      rgba(0, 0, 0, 0.06) 27px,
-      rgba(0, 0, 0, 0.06) 28px
-    );
-    background-attachment: local;
+    background-color: theme('colors.bg');
+    color: theme('colors.ink');
+    font-family: theme('fontFamily.sans');
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
   }
 
   ::selection {
-    background-color: #F2C23E;
-    color: #151515;
+    background-color: theme('colors.accent');
+    color: theme('colors.surface');
   }
 
   :focus-visible {
-    outline: 2px solid #151515;
+    outline: 2px solid theme('colors.accent');
     outline-offset: 2px;
   }
 
-  /* Form inputs exactly 16px to prevent iOS zoom */
-  input, textarea, select {
-    font-size: 16px !important;
+  input,
+  textarea,
+  select {
+    font-size: 16px;
   }
 }
 
-/* Ruled paper background with subtle horizontal lines every 28px */
-.ruled-sheet {
-  background-color: #FBFBF8;
-  background-image: repeating-linear-gradient(
-    to bottom,
-    transparent,
-    transparent 27px,
-    rgba(0, 0, 0, 0.06) 27px,
-    rgba(0, 0, 0, 0.06) 28px
-  );
-  background-attachment: local;
-}
-
-/* Neo-brutalist button base */
-.btn-brutal {
-  border: 1px solid #151515;
-  box-shadow: 4px 4px 0 #151515;
-  transition: transform 0.1s ease, box-shadow 0.1s ease;
-  will-change: transform;
-}
-
-@media (hover: hover) {
-  .btn-brutal:hover {
-    transform: translate(-1px, -1px);
-    box-shadow: 5px 5px 0 #151515;
-  }
-}
-
-.btn-brutal:active {
-  transform: translate(3px, 3px);
-  box-shadow: 1px 1px 0 #151515;
-}
-
-/* Small brutal button */
-.btn-brutal-sm {
-  border: 1px solid #151515;
-  box-shadow: 2px 2px 0 #151515;
-  transition: transform 0.1s ease, box-shadow 0.1s ease;
-}
-
-@media (hover: hover) {
-  .btn-brutal-sm:hover {
-    transform: translate(-1px, -1px);
-    box-shadow: 3px 3px 0 #151515;
-  }
-}
-
-.btn-brutal-sm:active {
-  transform: translate(2px, 2px);
-  box-shadow: 0px 0px 0 #151515;
-}
-
-/* Tape strips on corners of polaroids & cards */
-.tape-strip {
-  position: absolute;
-  background-color: rgba(220, 230, 242, 0.75);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
-  pointer-events: none;
-  z-index: 10;
-  backdrop-filter: blur(1px);
-}
-
-.tape-strip-yellow {
-  background-color: rgba(242, 194, 62, 0.65);
-}
-
-/* Skill stickers with torn/zigzag edge */
-.zigzag-sticker {
-  clip-path: polygon(
-    0% 0%, 4% 5%, 8% 0%, 12% 5%, 16% 0%, 20% 5%, 24% 0%, 28% 5%, 32% 0%, 36% 5%, 40% 0%, 44% 5%, 48% 0%, 52% 5%, 56% 0%, 60% 5%, 64% 0%, 68% 5%, 72% 0%, 76% 5%, 80% 0%, 84% 5%, 88% 0%, 92% 5%, 96% 0%, 100% 5%,
-    100% 95%, 96% 100%, 92% 95%, 88% 100%, 84% 95%, 80% 100%, 76% 95%, 72% 100%, 68% 95%, 64% 100%, 60% 95%, 56% 100%, 52% 95%, 48% 100%, 44% 95%, 40% 100%, 36% 95%, 32% 100%, 28% 95%, 24% 100%, 20% 95%, 16% 100%, 12% 95%, 8% 100%, 4% 95%, 0% 100%
-  );
-}
-
-/* Folder tab angled corner */
-.folder-tab-clip {
-  clip-path: polygon(0% 0%, calc(100% - 16px) 0%, 100% 100%, 0% 100%);
-}
-
-/* Stepped pixel reveal */
-@keyframes pixelSteps {
-  from {
-    clip-path: inset(0 100% 0 0);
-  }
-  to {
-    clip-path: inset(0 0 0 0);
-  }
-}
-
-.stepped-reveal {
-  animation: pixelSteps 0.8s steps(8) forwards;
-}
-
-/* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
-  *, ::before, ::after {
+  *,
+  ::before,
+  ::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;

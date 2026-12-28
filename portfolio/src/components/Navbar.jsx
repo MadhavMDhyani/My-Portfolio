@@ -1,37 +1,18 @@
 import { useState, useEffect } from "react";
-import { personalInfo } from "../utils/data";
-import { FaGithub, FaLinkedin, FaEnvelope, FaBars, FaXmark } from "react-icons/fa6";
-import { motion, AnimatePresence } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import { FiMenu, FiX, FiArrowUpRight, FiDownload } from "react-icons/fi";
+import { hasResume, personalInfo } from "../utils/data";
 
-const navTabs = [
-  { id: "home", label: "HOME", icon: "★" },
-  { id: "about", label: "ABOUT", icon: "●" },
-  { id: "projects", label: "PROJECTS", icon: "▦" },
+const navItems = [
+  { label: "Projects", href: "#projects" },
+  { label: "Skills", href: "#skills" },
+  { label: "About", href: "#about" },
+  { label: "Contact", href: "#contact" },
 ];
 
 const Navbar = () => {
-  const [activeTab, setActiveTab] = useState("home");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  useEffect(() => {
-    const handleScroll = () => {
-      const sections = navTabs.map((t) => document.getElementById(t.id)).filter(Boolean);
-      const scrollPos = window.scrollY + 140;
-
-      for (let i = sections.length - 1; i >= 0; i--) {
-        const sec = sections[i];
-        if (sec.offsetTop <= scrollPos) {
-          setActiveTab(sec.id);
-          break;
-        }
-      }
-    };
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  // Close on Escape key press
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === "Escape") {
@@ -43,190 +24,114 @@ const Navbar = () => {
   }, []);
 
   return (
-    <header className="sticky top-0 z-40 bg-[#FBFBF8] border-b border-[#151515] w-full pt-[env(safe-area-inset-top,0px)]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-2 sm:py-2.5 flex items-center justify-between min-h-[56px]">
-        {/* Left: Small Logo Mark */}
-        <div className="flex items-center gap-3">
-          <a
-            href="#home"
-            className="min-h-[44px] min-w-[44px] flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#151515]"
-            aria-label="Madhav Dhyani - Home"
-          >
-            <span className="w-8 h-8 rounded-full bg-[#F0457E] border border-[#151515] flex items-center justify-center text-white text-xs font-mono font-bold hover:rotate-12 transition-transform shadow-[1px_1px_0_#151515]">
-              MD
-            </span>
-          </a>
-        </div>
+    <header className="sticky top-0 z-40 w-full bg-bg/95 backdrop-blur-sm border-b border-border pt-[env(safe-area-inset-top,0px)]">
+      <div className="mx-auto flex w-full max-w-page items-center justify-between px-4 sm:px-6 lg:px-8 h-16">
+        <a
+          href="#top"
+          className="text-base font-semibold tracking-tight text-ink hover:text-accent transition-colors min-h-[44px] inline-flex items-center rounded-card px-1 -ml-1"
+        >
+          {personalInfo.name}
+        </a>
 
-        {/* Center: Monospace Uppercase Tabs (Desktop) */}
-        <nav className="hidden md:flex items-center gap-2" aria-label="Main Navigation">
-          {navTabs.map((tab) => {
-            const isActive = activeTab === tab.id;
-            return (
-              <a
-                key={tab.id}
-                href={`#${tab.id}`}
-                onClick={() => setActiveTab(tab.id)}
-                className={`min-h-[44px] px-4 py-2 text-xs font-mono font-bold tracking-wider uppercase transition-all flex items-center gap-1.5 ${
-                  isActive
-                    ? "bg-[#F2C23E] border border-[#151515] text-[#151515] shadow-[2px_2px_0_#151515]"
-                    : "text-[#151515]/70 hover:text-[#151515] hover:bg-black/5 border border-transparent"
-                }`}
-              >
-                {isActive && <span>{tab.icon}</span>}
-                <span>{tab.label}</span>
-              </a>
-            );
-          })}
-        </nav>
+        <nav
+          aria-label="Primary navigation"
+          className="hidden md:flex items-center gap-6"
+        >
+          {navItems.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              className="text-sm font-medium text-muted hover:text-ink transition-colors min-h-[44px] inline-flex items-center rounded-card px-1"
+            >
+              {item.label}
+            </a>
+          ))}
 
-        {/* Right Side: Round Social Icons + Contact Button */}
-        <div className="flex items-center gap-2 sm:gap-2.5">
-          {/* Yellow round button: LinkedIn */}
-          <a
-            href={personalInfo.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="min-h-[44px] min-w-[44px] flex items-center justify-center text-[#151515] focus-visible:outline-none"
-            aria-label="LinkedIn Profile"
-          >
-            <span className="w-8 h-8 rounded-full bg-[#F2C23E] border border-[#151515] flex items-center justify-center text-xs shadow-[1px_1px_0_#151515] hover:-translate-y-0.5 transition-transform">
-              <FaLinkedin />
-            </span>
-          </a>
-
-          {/* Pink round button: GitHub */}
           <a
             href={personalInfo.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="min-h-[44px] min-w-[44px] flex items-center justify-center text-white focus-visible:outline-none"
-            aria-label="GitHub Profile"
+            className="text-sm font-medium text-muted hover:text-ink transition-colors min-h-[44px] inline-flex items-center gap-1 rounded-card px-1"
           >
-            <span className="w-8 h-8 rounded-full bg-[#F0457E] border border-[#151515] flex items-center justify-center text-xs shadow-[1px_1px_0_#151515] hover:-translate-y-0.5 transition-transform">
-              <FaGithub />
-            </span>
+            <span>GitHub</span>
+            <FiArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
           </a>
 
-          {/* Green round button: Email */}
-          <a
-            href={`mailto:${personalInfo.email}`}
-            className="min-h-[44px] min-w-[44px] flex items-center justify-center text-white focus-visible:outline-none"
-            aria-label="Send Email"
-          >
-            <span className="w-8 h-8 rounded-full bg-[#1FA971] border border-[#151515] flex items-center justify-center text-xs shadow-[1px_1px_0_#151515] hover:-translate-y-0.5 transition-transform">
-              <FaEnvelope />
-            </span>
-          </a>
+          {hasResume && (
+            <a
+              href={personalInfo.resume}
+              download
+              className="inline-flex min-h-[40px] items-center gap-2 rounded-card border border-accent bg-surface px-4 py-2 text-sm font-medium text-accent transition-colors hover:bg-accent hover:text-surface"
+            >
+              <FiDownload className="h-4 w-4" aria-hidden="true" />
+              <span>Resume</span>
+            </a>
+          )}
+        </nav>
 
-          {/* Outlined "♥ CONTACT" button (Desktop) */}
-          <a
-            href="#contact"
-            className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 bg-white border border-[#151515] text-[#151515] font-mono text-xs font-bold uppercase tracking-wider shadow-[2px_2px_0_#151515] hover:bg-[#F2C23E] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition-all ml-1 min-h-[44px]"
-          >
-            <span className="text-[#F0457E]">♥</span>
-            <span>CONTACT</span>
-          </a>
-
-          {/* Mobile Hamburger Button */}
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden min-h-[44px] min-w-[44px] rounded border border-[#151515] bg-white flex items-center justify-center text-[#151515] text-base ml-1 shadow-[1px_1px_0_#151515] active:translate-x-0.5 active:translate-y-0.5"
-            aria-label="Toggle Navigation Menu"
-            aria-expanded={mobileMenuOpen}
-          >
-            {mobileMenuOpen ? <FaXmark /> : <FaBars />}
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={() => setMobileMenuOpen((open) => !open)}
+          aria-expanded={mobileMenuOpen}
+          aria-controls="mobile-nav-menu"
+          aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+          className="md:hidden inline-flex h-11 w-11 items-center justify-center rounded-card border border-border bg-surface text-ink hover:border-accent hover:text-accent transition-colors"
+        >
+          {mobileMenuOpen ? (
+            <FiX className="h-5 w-5" aria-hidden="true" />
+          ) : (
+            <FiMenu className="h-5 w-5" aria-hidden="true" />
+          )}
+        </button>
       </div>
 
-      {/* Mobile Animated Dropdown Panel */}
-      <AnimatePresence>
+      <AnimatePresence initial={false}>
         {mobileMenuOpen && (
-          <motion.div
+          <motion.nav
+            id="mobile-nav-menu"
+            aria-label="Mobile navigation"
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.2, ease: "easeInOut" }}
-            className="border-t border-[#151515] bg-[#FBFBF8] overflow-hidden md:hidden shadow-xl"
+            transition={{ duration: 0.18, ease: "easeOut" }}
+            className="overflow-hidden border-t border-border bg-surface md:hidden"
           >
-            <div className="px-4 py-5 flex flex-col gap-3">
-              {/* Navigation Tabs */}
-              <div className="flex flex-col gap-2">
-                {navTabs.map((tab) => {
-                  const isActive = activeTab === tab.id;
-                  return (
-                    <a
-                      key={tab.id}
-                      href={`#${tab.id}`}
-                      onClick={() => {
-                        setActiveTab(tab.id);
-                        setMobileMenuOpen(false);
-                      }}
-                      className={`min-h-[44px] px-4 py-2.5 font-mono text-xs font-bold tracking-wider uppercase border border-[#151515] flex items-center justify-between ${
-                        isActive
-                          ? "bg-[#F2C23E] text-[#151515] shadow-[2px_2px_0_#151515]"
-                          : "bg-white text-[#151515]"
-                      }`}
-                    >
-                      <span>{tab.label}</span>
-                      {isActive && <span>{tab.icon}</span>}
-                    </a>
-                  );
-                })}
-              </div>
-
-              {/* Social Icons inside Dropdown */}
-              <div className="flex items-center justify-around py-2 border-y border-[#151515]/20">
+            <div className="mx-auto flex max-w-page flex-col gap-1 px-4 py-4">
+              {navItems.map((item) => (
                 <a
-                  href={personalInfo.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  key={item.href}
+                  href={item.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="min-h-[44px] min-w-[44px] flex items-center justify-center font-mono text-xs font-bold gap-2 text-[#151515]"
+                  className="flex min-h-[44px] items-center rounded-card px-3 text-base font-medium text-ink hover:bg-bg hover:text-accent transition-colors"
                 >
-                  <span className="w-8 h-8 rounded-full bg-[#F2C23E] border border-[#151515] flex items-center justify-center shadow-[1px_1px_0_#151515]">
-                    <FaLinkedin />
-                  </span>
-                  <span>LinkedIn</span>
+                  {item.label}
                 </a>
+              ))}
 
-                <a
-                  href={personalInfo.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="min-h-[44px] min-w-[44px] flex items-center justify-center font-mono text-xs font-bold gap-2 text-[#151515]"
-                >
-                  <span className="w-8 h-8 rounded-full bg-[#F0457E] border border-[#151515] flex items-center justify-center text-white shadow-[1px_1px_0_#151515]">
-                    <FaGithub />
-                  </span>
-                  <span>GitHub</span>
-                </a>
-
-                <a
-                  href={`mailto:${personalInfo.email}`}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="min-h-[44px] min-w-[44px] flex items-center justify-center font-mono text-xs font-bold gap-2 text-[#151515]"
-                >
-                  <span className="w-8 h-8 rounded-full bg-[#1FA971] border border-[#151515] flex items-center justify-center text-white shadow-[1px_1px_0_#151515]">
-                    <FaEnvelope />
-                  </span>
-                  <span>Email</span>
-                </a>
-              </div>
-
-              {/* Contact Button */}
               <a
-                href="#contact"
+                href={personalInfo.github}
+                target="_blank"
+                rel="noopener noreferrer"
                 onClick={() => setMobileMenuOpen(false)}
-                className="min-h-[44px] px-4 py-2.5 font-mono text-xs font-bold tracking-wider uppercase border border-[#151515] bg-white flex items-center justify-center gap-2 shadow-[2px_2px_0_#151515] active:translate-x-0.5 active:translate-y-0.5"
+                className="flex min-h-[44px] items-center gap-1.5 rounded-card px-3 text-base font-medium text-ink hover:bg-bg hover:text-accent transition-colors"
               >
-                <span className="text-[#F0457E]">♥</span>
-                <span>CONTACT ME</span>
+                <span>GitHub</span>
+                <FiArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </a>
+
+              {hasResume && (
+                <a
+                  href={personalInfo.resume}
+                  download
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="mt-2 inline-flex min-h-[44px] items-center justify-center gap-2 rounded-card bg-accent px-4 py-2 text-sm font-medium text-surface hover:opacity-90 transition-opacity"
+                >
+                  <FiDownload className="h-4 w-4" aria-hidden="true" />
+                  <span>Resume</span>
+                </a>
+              )}
             </div>
-          </motion.div>
+          </motion.nav>
         )}
       </AnimatePresence>
     </header>
