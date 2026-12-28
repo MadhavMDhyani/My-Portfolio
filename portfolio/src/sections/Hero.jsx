@@ -1,4 +1,5 @@
 import { FiDownload } from "react-icons/fi";
+import NetworkBackground from "../components/NetworkBackground";
 import profilePhoto from "../assets/profile.jpg";
 import { hasResume, personalInfo } from "../utils/data";
 
@@ -7,9 +8,10 @@ const Hero = () => {
     <section
       id="top"
       aria-labelledby="hero-heading"
-      className="w-full border-b border-border"
+      className="relative w-full overflow-hidden border-b border-border"
     >
-      <div className="mx-auto w-full max-w-page px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
+      <NetworkBackground />
+      <div className="relative z-10 mx-auto w-full max-w-page px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
         <div className="flex flex-col-reverse items-start justify-between gap-8 sm:flex-row sm:items-center sm:gap-12">
           <div className="flex-1 min-w-0">
             <p className="text-base font-medium text-accent mb-2">
