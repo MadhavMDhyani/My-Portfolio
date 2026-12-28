@@ -1,31 +1,38 @@
+import { MotionConfig } from "framer-motion";
+import { Analytics } from "@vercel/analytics/react";
 import Navbar from "./components/Navbar";
 import Hero from "./sections/Hero";
-import AboutMe from "./sections/AboutMe";
 import Projects from "./sections/Projects";
+import Skills from "./sections/Skills";
+import About from "./sections/About";
 import ContactMe from "./sections/ContactMe";
 import Footer from "./sections/Footer";
-import { Analytics } from "@vercel/analytics/react";
 
 const App = () => {
   return (
-    <div className="min-h-dvh w-full ruled-sheet font-sans text-[#151515] flex flex-col justify-between overflow-x-clip">
-      {/* Full width sticky navbar with inner max-w-7xl container */}
-      <Navbar />
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-dvh w-full bg-bg text-ink font-sans flex flex-col">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-card focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-surface"
+        >
+          Skip to main content
+        </a>
 
-      {/* Semantic Main Landmark */}
-      <main id="main-content" className="flex-1 w-full overflow-x-clip">
-        <Hero />
-        <AboutMe />
-        <Projects />
-        <ContactMe />
-      </main>
+        <Navbar />
 
-      {/* Full width footer with inner max-w-7xl container */}
-      <Footer />
+        <main id="main-content" className="flex-1 w-full">
+          <Hero />
+          <Projects />
+          <Skills />
+          <About />
+          <ContactMe />
+        </main>
 
-      {/* Vercel Analytics */}
-      <Analytics />
-    </div>
+        <Footer />
+        <Analytics />
+      </div>
+    </MotionConfig>
   );
 };
 

@@ -1,48 +1,39 @@
 import { personalInfo } from "../utils/data";
-import { FaGithub, FaLinkedin } from "react-icons/fa6";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-[#151515] py-10 sm:py-12 bg-[#FBFBF8] w-full pb-[calc(2.5rem+env(safe-area-inset-bottom,0px))] overflow-x-clip">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 flex flex-col items-center justify-center text-center">
-        
-        {/* Handwritten "thanks for stopping by" */}
-        <p className="font-handwriting text-3xl sm:text-4xl lg:text-5xl text-[#151515] mb-4 select-none">
-          thanks for stopping by! ✌️
+    <footer className="w-full border-t border-border bg-surface pb-[env(safe-area-inset-bottom,0px)]">
+      <div className="mx-auto flex w-full max-w-page flex-col items-start justify-between gap-4 px-4 py-8 sm:flex-row sm:items-center sm:px-6 lg:px-8">
+        <p className="text-sm text-muted">
+          © {currentYear} {personalInfo.name}
         </p>
 
-        {/* Social links row: min-h-[44px] touch targets */}
-        <div className="flex items-center justify-center gap-6 my-4">
+        <div className="flex flex-wrap items-center gap-6">
           <a
             href={personalInfo.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="font-mono text-xs sm:text-sm font-bold uppercase tracking-wider text-[#151515] hover:text-[#F0457E] flex items-center gap-1.5 underline underline-offset-4 min-h-[44px] min-w-[44px] p-2"
-            aria-label="GitHub Profile"
+            className="text-sm font-medium text-muted hover:text-accent transition-colors min-h-[44px] inline-flex items-center rounded-card px-1 -ml-1 sm:ml-0"
           >
-            <FaGithub className="text-base" />
-            <span>GITHUB</span>
+            GitHub
           </a>
-          <span className="text-neutral-400 select-none">•</span>
           <a
             href={personalInfo.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            className="font-mono text-xs sm:text-sm font-bold uppercase tracking-wider text-[#151515] hover:text-[#2B4FD8] flex items-center gap-1.5 underline underline-offset-4 min-h-[44px] min-w-[44px] p-2"
-            aria-label="LinkedIn Profile"
+            className="text-sm font-medium text-muted hover:text-accent transition-colors min-h-[44px] inline-flex items-center rounded-card px-1"
           >
-            <FaLinkedin className="text-base" />
-            <span>LINKEDIN</span>
+            LinkedIn
+          </a>
+          <a
+            href={`mailto:${personalInfo.email}`}
+            className="text-sm font-medium text-muted hover:text-accent transition-colors min-h-[44px] inline-flex items-center rounded-card px-1"
+          >
+            Email
           </a>
         </div>
-
-        {/* Mono Copyright Line */}
-        <p className="font-mono text-xs text-[#151515]/75 tracking-widest uppercase mt-2">
-          © {currentYear} {personalInfo.name.toUpperCase()} • ALL RIGHTS RESERVED
-        </p>
-
       </div>
     </footer>
   );
